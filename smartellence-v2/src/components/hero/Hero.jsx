@@ -1,73 +1,63 @@
+import { ArrowRight } from "lucide-react";
 import Button from "../ui/Button";
 
 export default function Hero() {
+  return (
+    <section className="relative overflow-hidden bg-[#071120] text-white pt-36 pb-24">
 
-    return (
+      {/* Background Glow */}
+      <div className="absolute inset-0">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[450px] w-[450px] rounded-full bg-blue-600/15 blur-[120px]" />
+        <div className="absolute bottom-0 right-10 h-[250px] w-[250px] rounded-full bg-violet-600/15 blur-[100px]" />
+      </div>
 
-        <section className="max-w-7xl mx-auto px-8 py-24">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-20 pb-40">
 
-            <div className="max-w-3xl">
+        <div className="max-w-4xl mx-auto text-center">
 
-                <p className="uppercase tracking-[5px] text-[#0078D4] text-sm">
+          <span className="inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm text-blue-300">
+            Microsoft Azure • AI • Automation
+          </span>
 
-                    AI Automation • Azure Intelligence
+          <h1 className="mt-8 text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-tight tracking-tight">
+            AI Automation.
+            <br />
+            <span className="text-[#0078D4]">
+              Azure Intelligence.
+            </span>
+            <br />
+            <span className="text-violet-400">
+              Revenue Leakage Analytics.
+            </span>
+          </h1>
 
-                </p>
+          <p className="mt-8 max-w-3xl mx-auto text-lg sm:text-xl text-slate-400 leading-8">
+            Helping organizations automate operations,
+            improve delivery performance,
+            and uncover hidden revenue leakage using
+            Microsoft Azure technologies.
+          </p>
 
-                <h1 className="mt-6 text-6xl leading-tight font-bold">
+          <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
 
-                    AI Automation.
+            <a href="mailto:rdm@smartellence.com?subject=AI Strategy Discussion">
+  <Button>
+    Book AI Strategy Call
+  </Button>
+</a>
 
-                    <br />
+            <a href="/products">
+  <Button variant="secondary">
+    Explore Solutions
+  </Button>
+</a>
 
-                    Azure
+          </div>
 
-                    <span className="text-[#0078D4]">
+        </div>
 
-                        {" "}Intelligence.
+      </div>
 
-                    </span>
-
-                    <br />
-
-                    Revenue Leakage
-
-                    <span className="text-[#7C3AED]">
-
-                        {" "}Analytics.
-
-                    </span>
-
-                </h1>
-
-                <p className="mt-8 text-slate-400 text-xl">
-
-                    Helping organizations automate operations,
-                    analyze delivery performance,
-                    and uncover hidden profitability using Microsoft technologies.
-
-                </p>
-
-                <div className="mt-10 flex gap-5">
-
-                    <Button>
-
-                        Book Discovery Call
-
-                    </Button>
-
-                    <Button variant="secondary">
-
-                        Free Assessment
-
-                    </Button>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    );
-
+    </section>
+  );
 }

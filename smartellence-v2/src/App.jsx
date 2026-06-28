@@ -1,18 +1,5 @@
-import Navbar from "./components/layout/Navbar";
-import Hero from "./components/hero/Hero";
+import AppRoutes from "./routes/AppRoutes";
 
 export default function App() {
-
-    return (
-
-        <>
-
-            <Navbar />
-
-            <Hero />
-
-        </>
-
-    );
-
+  return <AppRoutes />;
 }

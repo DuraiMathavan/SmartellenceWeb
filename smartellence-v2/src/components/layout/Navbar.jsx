@@ -1,48 +1,124 @@
+import { useState } from "react";
+import { NavLink } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 import Button from "../ui/Button";
+
+const navItems = [
+  { label: "Home", path: "/" },
+  { label: "Products", path: "/products" },
+  { label: "Services", path: "/services" },
+  { label: "About", path: "/about" },
+  { label: "Contact", path: "/contact" },
+];
+
 export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-    return (
+  const linkClass = ({ isActive }) =>
+    `transition duration-300 ${
+      isActive
+        ? "text-white"
+        : "text-slate-400 hover:text-white"
+    }`;
 
-        <header className="sticky top-0 z-50 bg-[#071120]/90 backdrop-blur border-b border-slate-800">
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#071120]/80 backdrop-blur-xl border-b border-slate-800">
 
-            <div className="max-w-7xl mx-auto h-20 flex items-center justify-between px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
 
-                <h1 className="text-2xl font-bold">
+        {/* Logo */}
 
-                    <span className="text-[#0078D4]">
-                        Smart
-                    </span>
+        <NavLink
+          to="/"
+          className="flex items-center gap-3"
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 font-bold text-white shadow-lg shadow-blue-500/30">
+            S
+          </div>
 
-                    ellence
+          <div>
+            <h1 className="text-xl font-bold text-white">
+              Smartellence
+            </h1>
 
-                </h1>
+            <p className="text-xs text-slate-300">
+              AI • Azure • Automation
+            </p>
+          </div>
+        </NavLink>
 
-                <nav className="hidden lg:flex gap-10">
+        {/* Desktop */}
 
-                    <a href="/">Home</a>
+        <nav className="hidden items-center gap-8 lg:flex">
 
-                    <a href="/">Services</a>
+          {navItems.map((item) => (
+            <NavLink
+              key={item.label}
+              to={item.path}
+              className={linkClass}
+            >
+              {item.label}
+            </NavLink>
+          ))}
 
-                    <a href="/">Products</a>
+        </nav>
 
-                    <a href="/">Case Studies</a>
+        {/* Desktop CTA */}
 
-                    <a href="/">Insights</a>
+        <div className="hidden lg:block">
+          <a href="mailto:rdm@smartellence.com?subject=Discovery Booking">
+          <Button>
+            Book Discovery
+          </Button>
+          </a>
+        </div>
 
-                    <a href="/">About</a>
+        {/* Mobile */}
 
-                </nav>
+        <button
+          className="lg:hidden"
+          onClick={() => setMobileOpen(!mobileOpen)}
+        >
+          {mobileOpen ? (
+            <X className="text-white" size={30} />
+          ) : (
+            <Menu className="text-white" size={30} />
+          )}
+        </button>
 
-                <Button>
+      </div>
 
-                    Contact Us
+      {/* Mobile Drawer */}
 
-                </Button>
+      {mobileOpen && (
 
-            </div>
+        <div className="border-t border-slate-800 bg-[#071120] lg:hidden">
 
-        </header>
+          <div className="flex flex-col gap-5 px-6 py-6">
 
-    );
+            {navItems.map((item) => (
 
+              <NavLink
+                key={item.label}
+                to={item.path}
+                className={linkClass}
+                onClick={() => setMobileOpen(false)}
+              >
+                {item.label}
+              </NavLink>
+
+            ))}
+
+            <Button>
+              Book Discovery
+            </Button>
+
+          </div>
+
+        </div>
+
+      )}
+
+    </header>
+  );
 }
