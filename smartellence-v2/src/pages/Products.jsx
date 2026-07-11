@@ -12,14 +12,27 @@ const products = [
   {
     icon: Activity,
     title: "Revenue Leakage Platform",
-    description:
-      "Turn delivery data into executive financial intelligence.",
+    description: (
+      <>
+        Turn delivery data into executive financial intelligence.{" "}
+        <a href="https://revenue.smartellence.com" target="_blank" rel="noopener noreferrer" className="text-white-500 underline">
+          Explore
+        </a>
+      </>
+    ),
+
   },
   {
     icon: BarChart3,
     title: "Azure DevOps Analyzer",
-    description:
-      "Measure engineering productivity and delivery performance.",
+    description: (
+      <>
+        Measure engineering productivity and delivery performance.{" "}
+        <a href="https://performance.smartellence.com" target="_blank" rel="noopener noreferrer" className="text-white-500 underline">
+          Explore
+        </a>
+      </>
+    ),
   },
   {
     icon: BrainCircuit,

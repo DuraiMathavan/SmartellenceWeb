@@ -2,6 +2,10 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Button from "../ui/Button";
+import logo from "../../assets/logo/logo.gif";
+import { Link } from "react-router-dom";
+
+
 
 const navItems = [
   { label: "Home", path: "/" },
@@ -32,19 +36,22 @@ export default function Navbar() {
           to="/"
           className="flex items-center gap-3"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 font-bold text-white shadow-lg shadow-blue-500/30">
-            S
-          </div>
+              <Link to="/" className="flex items-center gap-3">
+              <img
+            src={logo}
+            alt="Smartellence"
+            className="h-12 w-auto"
+            />
 
-          <div>
-            <h1 className="text-xl font-bold text-white">
-              Smartellence
-            </h1>
+            <span className="font-bold text-2xl text-white">
+            SMARTELLENCE
+            </span>
+            </Link>
 
             <p className="text-xs text-slate-300">
               AI • Azure • Automation
             </p>
-          </div>
+          
         </NavLink>
 
         {/* Desktop */}
