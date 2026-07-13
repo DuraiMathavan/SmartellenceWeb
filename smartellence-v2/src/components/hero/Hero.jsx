@@ -27,10 +27,11 @@ export default function Hero() {
             </span>
             <br />
             <span className="text-violet-400">
-              Revenue Leakage Analytics.
+              Revenue Leakage Analytics. 
             </span>
           </h1>
-
+           For Revenue Leakage Analysis visit.......<a href="https://revenue.smartellence.com" className="underline">https://revenue.smartellence.com</a><br/>
+           For Delivery Analytics visit.............<a href="https://performance.smartellence.com" className="underline">https://performance.smartellence.com</a>
           <p className="mt-8 max-w-3xl mx-auto text-lg sm:text-xl text-slate-400 leading-8">
             Helping organizations automate operations,
             improve delivery performance,
