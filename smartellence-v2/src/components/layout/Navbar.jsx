@@ -13,6 +13,7 @@ const navItems = [
   { label: "Services", path: "/services" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
+  { label: "Revenue Assessment", path: "/revenue-recovery-assessment" },
 ];
 
 export default function Navbar() {

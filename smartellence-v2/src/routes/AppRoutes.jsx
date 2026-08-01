@@ -7,6 +7,9 @@ import Products from "../pages/Products";
 import Services from "../pages/Services";
 import About from "../pages/About";
 import Contact from "../pages/Contact";
+import ThankYou from "../pages/ThankYou";
+import RevenueRecoveryAssessment from "../pages/RevenueRecoveryAssessment";
+import SampleReport from "../pages/SampleReport";
 
 export default function AppRoutes() {
   return (
@@ -37,6 +40,18 @@ export default function AppRoutes() {
           path="/contact"
           element={<Contact />}
         />
+        <Route
+  path="/revenue-recovery-assessment"
+  element={<RevenueRecoveryAssessment />}
+/>
+<Route
+  path="/SampleReport"
+  element={<SampleReport />}
+/>
+      <Route
+  path="/thank-you"
+  element={<ThankYou />}
+/>
 
       </Routes>
 
